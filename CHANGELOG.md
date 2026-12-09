@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-09
+### Fixed
+- Publishing the Search page in Canvas fails with "Items per block must be a number" ([#3638960](https://git.drupalcode.org/project/varbase_search_base/-/work_items/3638960)).
+
 ## [1.0.10] - 2026-11-26
 ### Fixed
 - Install logs a warning: the Content Type facet is saved before its search results display exists ([#3638958](https://git.drupalcode.org/project/varbase_search_base/-/work_items/3638958)).
@@ -100,7 +104,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Temporarily remove Ultimate Cron until it has a stable release
   ([#3621494](https://www.drupal.org/i/3621494)).
 
-[Unreleased]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.10...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.11...1.0.x
+[1.0.11]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.10...1.0.11
 [1.0.10]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.9...1.0.10
 [1.0.9]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.8...1.0.9
 [1.0.8]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.7...1.0.8
