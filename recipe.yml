@@ -153,6 +153,10 @@ config:
         'display.results_block.display_options.exposed_block': true
         'display.results_block.display_options.display_extenders': {  }
         'display.results_block.display_options.block_description': Search results
+        # The display sets its own pager, so the block needs no items-per-page override.
+        # With ctools_views that override is a number field whose empty default is 'none',
+        # which made publishing the Canvas Search page fail with "Items per block must be a number".
+        'display.results_block.display_options.allow.items_per_page': false
         'display.date_block.id': date_block
         'display.date_block.display_title': Date filter block
         'display.date_block.display_plugin': block
