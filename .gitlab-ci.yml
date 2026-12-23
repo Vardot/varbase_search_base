@@ -30,7 +30,7 @@ variables:
   # The Drupal Lenient plugin is loaded globally before the first resolve, as
   # in the varbase_project CI: a project plugin loads too late.
   VARBASE_PROJECT_GIT: "https://git.drupalcode.org/project/varbase_project.git"
-  VARBASE_PROJECT_REF: "3638923-switch-to-drupal-12"
+  VARBASE_PROJECT_REF: "11.1.x"
   DRUPAL_CORE: "12.0.1"
   COMPOSER_ALLOW_SUPERUSER: "1"
   COMPOSER_MEMORY_LIMIT: "-1"
@@ -117,8 +117,6 @@ recipe:
 #          index -> test).
 "🧪 Automated Functional Testing":
   stage: test
-  # Non-blocking until the 11.1.x tree is merged.
-  allow_failure: true
   # Apache + mod_php (not php:8.5-cli): the PHP built-in server that `drush
   # runserver` uses truncates large streamed responses (ERR_CONTENT_LENGTH_
   # MISMATCH), which corrupts the CKEditor 5 bundle and the media-library AJAX.
@@ -191,7 +189,7 @@ recipe:
         # CI only, temporary: Recipe Installer Kit 1.0.4 requires Drush ^13, which does
         # not install on Drupal 12; resolve it from upstream MR !26 (#3574343) until
         # that is merged and released.
-        git clone --depth 1 --branch "$VARBASE_PROJECT_REF" "$VARBASE_PROJECT_GIT" "$SITE_DIR" && composer global config --no-interaction allow-plugins.mglaman/composer-drupal-lenient true && composer global require --no-interaction --no-progress mglaman/composer-drupal-lenient:^2.0 && composer --working-dir="$SITE_DIR" config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git && composer --working-dir="$SITE_DIR" require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4" && composer install --working-dir="$SITE_DIR" --no-interaction --no-scripts --ignore-platform-req=ext-pgsql && { created=1; break; }
+        git clone --depth 1 --branch "$VARBASE_PROJECT_REF" "$VARBASE_PROJECT_GIT" "$SITE_DIR" && composer global config --no-interaction allow-plugins.mglaman/composer-drupal-lenient true && composer global require --no-interaction --no-progress mglaman/composer-drupal-lenient:^2.0 && composer --working-dir="$SITE_DIR" config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git && composer --working-dir="$SITE_DIR" require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4" && composer --working-dir="$SITE_DIR" config repositories.webshare-mr21 vcs https://git.drupalcode.org/issue/webshare-3591919.git && composer --working-dir="$SITE_DIR" require --no-update "drupal/webshare:dev-3591919-fix-choice-constraints-in#18af501750b0aa48ef7703195611c4371b47e348 as 2.0.3" && composer install --working-dir="$SITE_DIR" --no-interaction --no-scripts --ignore-platform-req=ext-pgsql && { created=1; break; }
         echo "composer create-project attempt $i failed — retrying in 20s"; rm -rf "$SITE_DIR"; sleep 20
       done
       [ "$created" = "1" ] || { echo "composer create-project failed after 3 attempts"; exit 1; }
@@ -256,6 +254,9 @@ recipe:
     #
     # Nothing is re-applied by applying it second: this recipe depends on no
     # other recipe, so there are no shared base recipes to collide with.
+    # dr builds its request from the globals: without a host, file URLs in the
+    # content a recipe imports come out as "http://:/..." and fail validation.
+    - export HTTP_HOST=default
     - $SITE_DIR/bin/dr install "$SITE_DIR/recipes/varbase_starter" --password="$ADMIN_PASS" --site-name="Search Base Test" --langcode=en
     # dr install names user 1 "admin".
     - DRUPAL_ROOT=$WEB_ROOT php $CI_PROJECT_DIR/tests/scripts/dr-eval.php '$u = \Drupal\user\Entity\User::load(1); $u->setUsername($argv[2]); if (!empty($argv[3])) { $u->setEmail($argv[3]); } $u->save();' "$ADMIN_NAME" "$ADMIN_MAIL"
