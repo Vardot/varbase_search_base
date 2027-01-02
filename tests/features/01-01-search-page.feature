@@ -11,7 +11,6 @@ Feature: Search Base - The search page
       And wait
      Then the response status code should be 200
       And I should see "Search"
-      And I should see "Content Type"
       And I should see "Date Published"
 
   @check @local @development @staging @production

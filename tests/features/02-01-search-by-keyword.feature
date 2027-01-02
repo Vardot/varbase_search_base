@@ -32,6 +32,23 @@ Feature: Search Base - Searching by keyword
       And the search results should not include "Varbase Example Search Blog 01"
 
   @check @local @development @staging @production
+  Scenario: A word of two letters lists only what carries it
+    Given I am an anonymous user
+     When I go to "/search"
+      And wait
+      And I search for "Zq"
+     Then I should see "No results match your search. Try other keywords or clear the filters."
+
+  @check @local @development @staging @production
+  Scenario: A single letter asks for a longer keyword
+    Given I am an anonymous user
+     When I go to "/search"
+      And wait
+      And I search for "a"
+     Then I should see "at least 2 characters"
+      And the search results should not include "Varbase Example Search Blog 01"
+
+  @check @local @development @staging @production
   Scenario: A search opens the page of the content it found
     Given I am an anonymous user
      When I go to "/search?keywords=Varbasesearchsingle"

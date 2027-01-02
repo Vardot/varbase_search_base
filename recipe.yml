@@ -25,6 +25,8 @@ config:
     views.view.search:
       setProperties:
         display.default.display_options.filters.search_api_fulltext.expose.label: 'Search by keyword'
+        # A single letter is no keyword, and would list the whole site.
+        display.default.display_options.filters.search_api_fulltext.min_length: 2
         display.default.display_options.exposed_form:
           type: bef
           options:
@@ -201,6 +203,24 @@ config:
           dependencies:
             module:
               - node
+        # "AI" and "UN" are words too.
+        processor_settings.tokenizer.minimum_word_size: '2'
+        # Short words that say nothing, and the Arabic article.
+        processor_settings.ignore_character:
+          weights:
+            preprocess_index: -10
+            preprocess_query: -10
+          all_fields: false
+          fields:
+            - rendered_item
+            - title
+          ignorable: '(?:(?<![\pL\pN])(?:an|and|as|at|be|by|do|for|in|is|my|no|of|on|or|the|to|up|we|أو|عن|في|لا|ما|مع|من|هو|هي)(?![\pL\pN])|(?<!\pL)(?:[وفبك]?ال|لل|و(?=\pL{3}))(?=\pL{2}))'
+          ignorable_classes: {  }
+    # A word is found by its beginning, so "AI" does not find "training".
+    search_api.server.database:
+      setProperties:
+        backend_config.min_chars: 2
+        backend_config.matching: prefix
     # The facet ships with no source and gets it here, after the
     # views.view.search action above has added results_block. Shipped with its
     # source, the facet is evaluated by that view save before the display

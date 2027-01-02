@@ -11,11 +11,14 @@ This recipe provides a complete search setup including:
 ### Search API Integration
 - **Search API**: Provides a framework for building custom search solutions
 - **Search API DB**: Database-based search backend for sites without Solr or Elasticsearch
-- **Database Server**: Pre-configured database server with partial matching and autocomplete support
+- **Database Server**: Pre-configured database server that finds words by their beginning, with autocomplete support
 
 ### Search Configuration
-- Minimum 3 characters for search
-- Partial matching enabled for better search results
+- Minimum 2 characters for search, so "AI" and "UN" are found
+- Words are found by their beginning: "educ" finds "education"
+- Short words like "of" and "the" are left out, in English and Arabic. For
+  another language, add its short words to the processor "Ignore characters" of
+  the index "Content"
 - Autocomplete support with suffix and word suggestions
 
 ## Permissions
