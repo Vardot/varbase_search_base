@@ -271,7 +271,8 @@ config:
           boosts:
             'entity:canvas_page':
               datasource_boost: 0.5
-        # No result shows an excerpt, and it costs a second rendering of each.
+        # No result shows an excerpt. It renders each result in full, and a Canvas
+        # page with the search in it would then search again without end.
         processor_settings.highlight.excerpt: false
         processor_settings.highlight.highlight: never
     # A word is found by its beginning, so "AI" does not find "training".

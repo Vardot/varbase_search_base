@@ -31,6 +31,9 @@ views.view.search:
     'display.results_block.display_options.row.type': fields
 ```
 
+- Keep "Create excerpt" off in the processor "Highlight" of the index, as new sites
+  have it. With it the Search page is rendered inside its own results, and the
+  search does not load
 - Pages have no content type, tag or date, so such a filter leaves them out
 - Content then shows in its view mode "Search result". For a content type of your
   own, choose the view mode in the field "Rendered item" of the display
