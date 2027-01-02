@@ -148,6 +148,47 @@ config:
         'display.results_block.display_options.row.type': search_api
         'display.results_block.display_options.row.options.view_modes.entity:canvas_page.canvas_page': default
         'display.results_block.display_options.row.options.view_modes.entity:node.:default': text_card_small
+        # Ready for a site template that lists Canvas pages too (row type "fields").
+        # A page has no view modes, so it shows its title and description.
+        'display.results_block.display_options.row.options.default_field_elements': false
+        'display.results_block.display_options.row.options.hide_empty': true
+        'display.results_block.display_options.fields.search_api_rendered_item.id': search_api_rendered_item
+        'display.results_block.display_options.fields.search_api_rendered_item.table': search_api_index_content
+        'display.results_block.display_options.fields.search_api_rendered_item.field': search_api_rendered_item
+        'display.results_block.display_options.fields.search_api_rendered_item.plugin_id': search_api_rendered_item
+        'display.results_block.display_options.fields.search_api_rendered_item.label': ''
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:canvas_page.canvas_page': ''
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.blog': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.country': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.event': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.news': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.page': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.podcast': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.podcast_episode': search_result
+        'display.results_block.display_options.fields.search_api_rendered_item.view_modes.entity:node.program': search_result
+        'display.results_block.display_options.fields.title_1':
+          id: title_1
+          table: search_api_datasource_content_entity_canvas_page
+          field: title
+          entity_type: canvas_page
+          plugin_id: search_api_field
+          label: ''
+          element_type: h3
+          field_rendering: false
+          fallback_handler: search_api
+          fallback_options:
+            link_to_item: true
+        'display.results_block.display_options.fields.description':
+          id: description
+          table: search_api_datasource_content_entity_canvas_page
+          field: description
+          entity_type: canvas_page
+          plugin_id: search_api_field
+          label: ''
+          element_type: p
+          field_rendering: false
+          fallback_handler: search_api
+        'display.results_block.display_options.defaults.fields': false
         'display.results_block.display_options.defaults.pager': false
         'display.results_block.display_options.defaults.row': false
         'display.results_block.display_options.defaults.exposed_block': false
@@ -214,8 +255,25 @@ config:
           fields:
             - rendered_item
             - title
+            - title_1
           ignorable: '(?:(?<![\pL\pN])(?:an|and|as|at|be|by|do|for|in|is|my|no|of|on|or|the|to|up|we|أو|عن|في|لا|ما|مع|من|هو|هي)(?![\pL\pN])|(?<!\pL)(?:[وفبك]?ال|لل|و(?=\pL{3}))(?=\pL{2}))'
           ignorable_classes: {  }
+        # The title of a Canvas page counts as the title of content does, and its
+        # long text does not push the content down.
+        processor_settings.html_filter.fields: [rendered_item, title, title_1]
+        processor_settings.ignorecase.fields: [rendered_item, title, title_1]
+        processor_settings.stemmer.fields: [rendered_item, title, title_1]
+        processor_settings.tokenizer.fields: [rendered_item, title, title_1]
+        field_settings.title_1.boost: 21.0
+        processor_settings.type_boost:
+          weights:
+            preprocess_index: 0
+          boosts:
+            'entity:canvas_page':
+              datasource_boost: 0.5
+        # No result shows an excerpt, and it costs a second rendering of each.
+        processor_settings.highlight.excerpt: false
+        processor_settings.highlight.highlight: never
     # A word is found by its beginning, so "AI" does not find "training".
     search_api.server.database:
       setProperties:

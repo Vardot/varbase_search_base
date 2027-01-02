@@ -21,6 +21,21 @@ This recipe provides a complete search setup including:
   the index "Content"
 - Autocomplete support with suffix and word suggestions
 
+### Search Results
+A site template can list Canvas pages too, with their title and description:
+
+```yaml
+views.view.search:
+  setProperties:
+    'display.default.display_options.filters.search_api_datasource.value.entity:canvas_page': 'entity:canvas_page'
+    'display.results_block.display_options.row.type': fields
+```
+
+- Pages have no content type, tag or date, so such a filter leaves them out
+- Content then shows in its view mode "Search result". For a content type of your
+  own, choose the view mode in the field "Rendered item" of the display
+  "Search results"
+
 ## Permissions
 
 The recipe grants no permissions of its own. Search runs on Search API, so
