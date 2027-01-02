@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.12] - 2027-01-02
+### Added
+- Add a short search result for Canvas pages. A site template switches it on
+  ([#3638966](https://git.drupalcode.org/project/varbase_search_base/-/work_items/3638966)).
+
+### Fixed
+- Fix the search for words of two letters, such as "AI", that listed the whole site. This is for new sites
+  ([#3638965](https://git.drupalcode.org/project/varbase_search_base/-/work_items/3638965)).
+
+### Changed
+- Explain in the README why the excerpt stays off when the search lists Canvas pages
+  ([#3638967](https://git.drupalcode.org/project/varbase_search_base/-/work_items/3638967)).
+
 ## [1.0.11] - 2026-12-09
 ### Fixed
 - Publishing the Search page in Canvas fails with "Items per block must be a number" ([#3638960](https://git.drupalcode.org/project/varbase_search_base/-/work_items/3638960)).
@@ -104,7 +117,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Temporarily remove Ultimate Cron until it has a stable release
   ([#3621494](https://www.drupal.org/i/3621494)).
 
-[Unreleased]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.11...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.12...1.0.x
+[1.0.12]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.11...1.0.12
 [1.0.11]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.10...1.0.11
 [1.0.10]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.9...1.0.10
 [1.0.9]: https://git.drupalcode.org/project/varbase_search_base/-/compare/1.0.8...1.0.9
